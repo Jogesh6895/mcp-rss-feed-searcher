@@ -1,0 +1,27 @@
+# MCP RSS Feed Searcher - Dependencies
+# 
+# This file lists all Python package dependencies required to run
+# the MCP RSS Feed Searcher. Install with:
+#   pip install -r requirements.txt
+#
+# For development/testing, you may also want to install:
+#   pip install pytest black flake8 mypy
+
+# Core MCP Framework
+# Provides FastMCP server implementation
+fastmcp>=0.4.0
+
+# RSS Feed Parsing
+# Required for fetching and parsing RSS feeds
+feedparser>=6.0.0
+
+# HTTP server (for HTTP transport mode)
+# Required for running MCP server over HTTP
+uvicorn[standard]>=0.24.0
+
+# Optional: Type hints support
+# typing-extensions>=4.8.0; python_version < "3.10"
+
+# Optional: For testing
+# pytest>=7.0.0
+# pytest-asyncio>=0.21.0
