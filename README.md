@@ -3,6 +3,10 @@
 [![MCP](https://img.shields.io/badge/MCP-Protocol-blue)](https://modelcontextprotocol.io/)
 [![Python](https://img.shields.io/badge/Python-3.8+-green)](https://www.python.org/)
 [![License](https://img.shields.io/badge/License-MIT-yellow)](LICENSE)
+[![FastMCP](https://img.shields.io/badge/FastMCP-Framework-orange)](https://github.com/modelcontextprotocol/python-sdk)
+[![RSS](https://img.shields.io/badge/RSS-Feeds-red)](https://www.rssboard.org/)
+[![Open Source](https://img.shields.io/badge/Open%20Source-%E2%9D%A4-brightgreen)](#-contributing)
+[![Contributions Welcome](https://img.shields.io/badge/Contributions-Welcome-blueviolet)](CONTRIBUTING.md)
 
 An extensible Model Context Protocol (MCP) server for searching across multiple RSS feed sources. Built for developers who want to aggregate content from various sources through a unified interface.
 
@@ -148,18 +152,93 @@ mcp-rss-feed-searcher/
 - **Source:** Bing News RSS search
 - **Note:** Dynamic feed based on search query
 
+## 🛠️ Troubleshooting
+
+### Common Issues and Solutions
+
+#### MCP Inspector won't connect
+
+**Issue**: MCP Inspector fails to connect to the server
+**Solutions**:
+- Ensure you're using the correct command for your mode:
+  ```bash
+  # STDIO mode
+  npx @modelcontextprotocol/inspector python main.py --mode stdio
+
+  # HTTP mode (server must be running)
+  python main.py --mode http
+  # Then in another terminal:
+  npx @modelcontextprotocol/inspector http://localhost:8003/mcp
+  ```
+- Check that all dependencies are installed: `pip install -r requirements.txt`
+- Verify Python version is 3.8 or higher: `python --version`
+
+#### No search results returned
+
+**Issue**: `search_feed` returns empty results
+**Solutions**:
+- Verify the feed name is correct (use `list_feeds` to see available feeds)
+- Check your internet connection
+- Some feeds may be temporarily unavailable - try again later
+- Ensure your query isn't too specific; try broader search terms
+
+#### ModuleNotFoundError when running
+
+**Issue**: `ModuleNotFoundError: No module named 'src'` or similar
+**Solutions**:
+- Make sure you're running from the project root directory
+- Ensure the virtual environment is activated
+- Reinstall dependencies: `pip install -r requirements.txt`
+
+#### HTTP mode connection refused
+
+**Issue**: `Connection refused` when connecting to HTTP server
+**Solutions**:
+- Verify the server is running: `python main.py --mode http`
+- Check the port isn't in use: `lsof -i :8003` (Linux/Mac) or `netstat -ano | findstr :8003` (Windows)
+- Try a different port: `python main.py --mode http --port 8004`
+
+#### Feed parsing errors
+
+**Issue**: Errors parsing RSS feeds
+**Solutions**:
+- Check your internet connection
+- Some RSS feeds may have temporary issues - wait a few minutes and retry
+- Verify the feed URL is accessible in a browser
+- Check console output for specific error messages
+
+### Getting Help
+
+If you encounter an issue not listed here:
+1. Check existing [GitHub Issues](https://github.com/yourusername/mcp-rss-feed-searcher/issues)
+2. Review the [Contributing Guide](CONTRIBUTING.md) for development setup details
+3. Create a new issue with:
+   - Clear description of the problem
+   - Steps to reproduce
+   - Error messages or logs
+   - Your environment (OS, Python version)
+
 ## 🤝 Contributing
 
 We welcome contributions! Whether you want to add a new feed source, fix a bug, or improve documentation, please check out our [Contributing Guide](CONTRIBUTING.md).
 
 ### Quick Contribution Ideas
 
-- Add new RSS feed sources (Reddit, Hacker News, Dev.to, etc.)
+- Add new RSS feed sources (Reddit, Hacker News, Dev.to, Medium, GitHub Trending, ArXiv, Stack Overflow, etc.)
 - Implement feed caching for better performance
-- Add result filtering and sorting options
-- Create output formatting options
-- Add more comprehensive tests
-- Improve documentation with examples
+- Add result filtering and sorting options (by date, source, relevance)
+- Create output formatting options (JSON, Markdown, HTML)
+- Add more comprehensive tests and test coverage
+- Improve documentation with examples and tutorials
+- Add Docker support for easy deployment
+- Implement rate limiting awareness for feeds
+- Add result deduplication across multiple sources
+- Create a CLI interface for standalone usage
+- Add feed result pagination support
+- Implement async/await support for concurrent searches
+- Add support for private/authenticated feeds
+- Create a web dashboard for feed management
+- Add export functionality (CSV, PDF, etc.)
 
 ## 📄 License
 
